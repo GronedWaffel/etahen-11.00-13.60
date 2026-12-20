@@ -20,6 +20,7 @@
 #include "hooks/2_26.h"
 #include "hooks/2_30.h"
 #include "hooks/2_50.h"
+#include "hooks/14_00.h"
 
 struct hook *find_hook(hook_id id)
 {
@@ -89,6 +90,11 @@ struct hook *find_hook(hook_id id)
     case 0x2700000:
         hooks = (struct hook *) &g_kernel_hooks_250;
         num_hooks = sizeof(g_kernel_hooks_250) / sizeof(struct hook);
+        break;
+    case 0x14000000:
+    case 0x14100000:
+        hooks = (struct hook *) &g_kernel_hooks_1400;
+        num_hooks = sizeof(g_kernel_hooks_1400) / sizeof(struct hook);
         break;
     default:
         return 0;

@@ -17,6 +17,7 @@
 #include "offsets/2_26.h"
 #include "offsets/2_30.h"
 #include "offsets/2_50.h"
+#include "offsets/14_00.h"
 
 uint64_t g_fw_version;
 uint64_t g_kernel_base = 0;
@@ -81,6 +82,9 @@ uint64_t kdlsym(ksym_t sym)
     case 0x2500000:
     case 0x2700000:
         return g_kernel_base + g_sym_map_250[sym];
+    case 0x14000000:
+    case 0x14100000:
+        return g_kernel_base + g_sym_map_1400[sym];
     }
 
     return 0;
