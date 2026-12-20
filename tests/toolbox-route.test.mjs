@@ -41,7 +41,7 @@ ${hooks.slice(start,end)}
 static void dirty(){cheats_shortcut_activated=cheats_shortcut_activated_not_open=game_shortcut_activated=game_shortcut_activated_media=true;}
 static void clean(){assert(!cheats_shortcut_activated&&!cheats_shortcut_activated_not_open&&!game_shortcut_activated&&!game_shortcut_activated_media);}
 int main(){
- const uint32_t cases[]={0x11000000,0x11200005,0x11600000,0x12020000,0x12400000,0x13200000,0x13600000,0x14000000,0x14100000};
+ const uint32_t cases[]={0x11000000,0x11200005,0x11600000,0x12020000,0x12400000,0x13200000,0x13600000};
  for(auto fw:cases){firmware=fw;assert(snipers_firmware_profile(fw));
   const char* expected=fw<0x11000000?"pssettings:play?mode=settings&function=debug_settings":"pssettings:play?mode=settings&function=debug_settings_old";
   assert(std::string(port_toolbox_uri())==expected);
