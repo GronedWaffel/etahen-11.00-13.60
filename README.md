@@ -1,4 +1,6 @@
-# etaHEN Unified — unofficial PS5 11.00–13.60 port
+# etaHEN Unified — unofficial PS5 11.00–14.10 port
+
+The 14.00/14.10 update is documented in [Unified r2 release notes](RELEASE-NOTES-unified-r2.md). These two profiles use the same offsets. On 14.x, start a compatible kstuff first; this payload's embedded kstuff-lite v1.11 is retained for the earlier firmware range. The SELF pager offset is not known for 14.x, so that feature fails safely there.
 
 **[Download etaHEN 2.5B Unified r1](https://github.com/GronedWaffel/etahen-11.00-13.60/releases/tag/v2.5B-unified.1)** — choose `etaHEN-11.00-13.60.elf`.
 

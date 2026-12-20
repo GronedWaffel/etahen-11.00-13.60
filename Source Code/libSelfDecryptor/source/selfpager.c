@@ -70,7 +70,7 @@ static int init() {
 
     fwver = kernel_get_fw_version() >> 16;
     const SnipersFirmwareProfile *profile = snipers_firmware_profile((uint32_t)fwver << 16);
-    if (!profile) return ENOSYS;
+    if (!profile || !profile->pagerTable) return ENOSYS;
     pagertab_addr = KERNEL_ADDRESS_DATA_BASE + profile->pagerTable;
     vnodepagerops_addr = kernel_getlong(pagertab_addr + pagertab_vnodepagerops_index * 8);
     selfpagerops_addr = kernel_getlong(pagertab_addr + pagertab_selfpagerops_index * 8);

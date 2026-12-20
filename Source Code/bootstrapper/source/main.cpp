@@ -806,7 +806,7 @@ int main(void) {
 #ifdef ETAHEN_PORT_1360
   if (!snipers_firmware_profile(kernel_get_fw_version())) {
     port_result("bootstrap","firmware profile unsupported",-1,0);
-    notify("Unsupported firmware: this etaHEN build requires a supported 11.00-13.60 profile");
+    notify("Unsupported firmware: this etaHEN build requires a supported 11.00-14.10 profile");
     return 1;
   }
   const auto* diagnostic_profile=snipers_firmware_profile(kernel_get_fw_version());
@@ -1003,6 +1003,11 @@ int main(void) {
   char state_detail[192];snprintf(state_detail,sizeof(state_detail),"kstuff state=%d readable=%d native=%016lx compat=%016lx crypt=%04x/%04x",(int)kstuff_state,kstuff_snapshot.readable,kstuff_snapshot.native,kstuff_snapshot.compat,kstuff_snapshot.xts,kstuff_snapshot.hmac);
   port_stage("bootstrap",state_detail);
   const bool kstuff_running = find_pid("kstuff") > 0 || kstuff_state==PortKstuffState::Installed;
+  if (sys_ver.version >= 0x14000000 && !kstuff_running) {
+      notify("Firmware 14.00/14.10 requires a compatible kstuff already running");
+      port_stage("bootstrap","stopped: 14.x kstuff not resident");
+      return 1;
+  }
   if(!dont_load_kstuff&&!kstuff_running&&kstuff_state==PortKstuffState::Unknown){
       notify("etaHEN stopped: existing kstuff state is inconclusive; no duplicate payload loaded");
       port_stage("bootstrap","stopped before kstuff load: unknown kernel hook state");
