@@ -435,6 +435,10 @@ static void cleanup(void);
 
 
   uint8_t* get_kstuff_address(bool& require_cleanup) {
+#ifdef ETAHEN_14X_ONLY
+      require_cleanup = false;
+      return nullptr;
+#else
 #ifdef ETAHEN_PORT_1360
       // A leftover /data/etaHEN/kstuff.elf may target an older firmware.
       // This build pins the embedded kstuff-lite v1.11 by SHA256.
@@ -492,6 +496,7 @@ static void cleanup(void);
   embedded_kstuff:
       require_cleanup = false;
       return kstuff_start;
+#endif
 #endif
   }
  
@@ -804,6 +809,12 @@ int main(void) {
   port_stage("bootstrap","RUN BEGIN; entered main");
   port_result("bootstrap","firmware raw",kernel_get_fw_version(),0);
 #ifdef ETAHEN_PORT_1360
+#ifdef ETAHEN_14X_ONLY
+  if (kernel_get_fw_version() != 0x14000000 && kernel_get_fw_version() != 0x14100000) {
+    notify("This payload is only for firmware 14.00 and 14.10");
+    return 1;
+  }
+#endif
   if (!snipers_firmware_profile(kernel_get_fw_version())) {
     port_result("bootstrap","firmware profile unsupported",-1,0);
     notify("Unsupported firmware: this etaHEN build requires a supported 11.00-14.10 profile");
@@ -996,18 +1007,14 @@ int main(void) {
   port_stage("bootstrap","update unmount finished; before kstuff inspection");
   char buz[100] = { 0 };
   // Load kstuff if needed
-  bool dont_load_kstuff = (if_exists("/mnt/usb0/no_kstuff") || if_exists("/data/etaHEN/no_kstuff"));
+  const bool firmware_14x = sys_ver.version == 0x14000000 || sys_ver.version == 0x14100000;
+  bool dont_load_kstuff = firmware_14x || if_exists("/mnt/usb0/no_kstuff") || if_exists("/data/etaHEN/no_kstuff");
 #ifdef ETAHEN_PORT_1360
   const auto kstuff_snapshot=port_read_kstuff_state();
   const auto kstuff_state=kstuff_snapshot.classify(KERNEL_ADDRESS_DATA_BASE);
   char state_detail[192];snprintf(state_detail,sizeof(state_detail),"kstuff state=%d readable=%d native=%016lx compat=%016lx crypt=%04x/%04x",(int)kstuff_state,kstuff_snapshot.readable,kstuff_snapshot.native,kstuff_snapshot.compat,kstuff_snapshot.xts,kstuff_snapshot.hmac);
   port_stage("bootstrap",state_detail);
   const bool kstuff_running = find_pid("kstuff") > 0 || kstuff_state==PortKstuffState::Installed;
-  if (sys_ver.version >= 0x14000000 && !kstuff_running) {
-      notify("Firmware 14.00/14.10 requires a compatible kstuff already running");
-      port_stage("bootstrap","stopped: 14.x kstuff not resident");
-      return 1;
-  }
   if(!dont_load_kstuff&&!kstuff_running&&kstuff_state==PortKstuffState::Unknown){
       notify("etaHEN stopped: existing kstuff state is inconclusive; no duplicate payload loaded");
       port_stage("bootstrap","stopped before kstuff load: unknown kernel hook state");
@@ -1018,8 +1025,8 @@ int main(void) {
 #endif
   port_stage("bootstrap",kstuff_running?"resident kstuff found":"no resident kstuff found");
   if (dont_load_kstuff) {
-      notify("kstuff loading disabled via file, non-payload homebrew and PS4 FPKGs will be disabled");
-      klog_puts("kstuff loading disabled in config.ini or no_kstuff file found");
+      notify(firmware_14x ? "kstuff unavailable on 14.x; dependent features are disabled" : "kstuff loading disabled via file, non-payload homebrew and PS4 FPKGs will be disabled");
+      klog_puts(firmware_14x ? "kstuff loading disabled on 14.x" : "kstuff loading disabled in config.ini or no_kstuff file found");
   }
   if (!dont_load_kstuff && !kstuff_running && sys_ver.version >= 0x3000000) {
       port_stage("bootstrap","before spawning kstuff");
