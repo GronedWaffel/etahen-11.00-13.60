@@ -10,9 +10,9 @@
 
 uint64_t g_sym_map_1400[] = {
     0x0CE0000,          // KERNEL_SYM_TEXT_END [S] SDK kernel.c line 572
-    0x3B79280,          // KERNEL_SYM_DMPML4I [D] PMAP_STORE + 0x288 (stable across FW)
-    0x3B79284,          // KERNEL_SYM_DMPDPI [D] PMAP_STORE + 0x28C
-    0x3B78FDC,          // KERNEL_SYM_PML4PML4I [D] PMAP_STORE - 0x1C
+    0x3B79294,          // KERNEL_SYM_DMPML4I [V] verified from kernel dump: kdata+0x2E99294 = 0x170
+    0x3B79298,          // KERNEL_SYM_DMPDPI [V] verified from kernel dump: kdata+0x2E99298 = 0x1D0
+    0x3B79070,          // KERNEL_SYM_PML4PML4I [V] verified from kernel dump: kdata+0x2E99070 = 0x100
     0x3B78FF8,          // KERNEL_SYM_PMAP_STORE [K] kernel_pmap_store 0x2e98ff8
     0x3C00000,          // KERNEL_SYM_DATA_CAVE [D] writable region past pcpu_array
     0x0255040,          // KERNEL_SYM_PRINTF [F] 14.22 function_map printf
