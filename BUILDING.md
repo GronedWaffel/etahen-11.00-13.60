@@ -1,6 +1,6 @@
 # Building the unified 11.00–13.60 candidate
 
-The tested build used Windows x64, Node.js 24, Zig 0.14.1 and the [PS5 payload SDK v0.43](https://github.com/ps5-payload-dev/sdk/releases/tag/v0.43). It uses Zig's Clang/LLD with the PS5 SDK headers, runtime and linker script; Linux libc is not linked.
+The build uses Windows x64, Node.js 24, Zig 0.14.1 and the [PS5 payload SDK v0.50](https://github.com/ps5-payload-dev/sdk/releases/tag/v0.50). The tested 11.00–13.60 build used SDK v0.43, whose startup code does not know 14.xx. Use v0.45 or newer for 14.00/14.10. It uses Zig's Clang/LLD with the PS5 SDK headers, runtime and linker script; Linux libc is not linked.
 
 ## External inputs
 

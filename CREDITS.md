@@ -6,7 +6,7 @@ The upstream README is preserved in [UPSTREAM-README.md](UPSTREAM-README.md), in
 
 ## Build and payload dependencies
 
-- [PS5 payload SDK v0.43](https://github.com/ps5-payload-dev/sdk/tree/v0.43), John TÃ¶rnblom and contributors: runtime/linker support under GPL-3.0-or-later; individual FreeBSD headers and other components retain their notices.
+- [PS5 payload SDK v0.50](https://github.com/ps5-payload-dev/sdk/tree/v0.50), John TÃ¶rnblom and contributors: runtime/linker support under GPL-3.0-or-later; individual FreeBSD headers and other components retain their notices.
 - [Zig 0.14.1](https://ziglang.org/download/0.14.1/): compiler and linker toolchain, distributed separately.
 - [kstuff-lite v1.11](https://github.com/EchoStretch/kstuff-lite): bundled runtime input in the tested build, by Echo Stretch and upstream kstuff contributors, including sleirsgoevy. Obtain its source and license from its upstream release/tree.
 - [PS5Debug-NG 1.3.2](https://github.com/Pharaoh2k/ps5debug-NG): Services payload, building on PS5Debug by CTN and SiSTR0 and the PS4Debug lineage. Retains its upstream license.

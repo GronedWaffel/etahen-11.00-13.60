@@ -340,10 +340,11 @@
         "cryptSingletonArray": 48094832,
         "sysents": 1812528,
         "sysentsPs4": 1777568,
-        "pagerTable": 0
+        "pagerTable": 14761472
       },
       "sources": {
-        "kstuff": "kstuff-ng EchoStretch/kstuff-ng src/core/offsets/14_00.h"
+        "kstuff": "kstuff-ng EchoStretch/kstuff-ng src/core/offsets/14_00.h",
+        "pager": "ps5-payload-dev/ftpsrv v0.22 self-prospero.c"
       },
       "notes": "First 14.x support. Fat PS5 (CFI-1000) confirmed. Offsets from ps5-payload-dev SDK + kstuff-ng."
     },
@@ -362,12 +363,13 @@
         "cryptSingletonArray": 48094832,
         "sysents": 1812528,
         "sysentsPs4": 1777568,
-        "pagerTable": 0
+        "pagerTable": 14761472
       },
       "sources": {
-        "kstuff": "kstuff-ng EchoStretch/kstuff-ng src/core/offsets/14_10.h"
+        "kstuff": "kstuff-ng EchoStretch/kstuff-ng src/core/offsets/14_10.h",
+        "pager": "ps5-payload-dev/ftpsrv v0.22 self-prospero.c"
       },
-      "notes": "Uses the 14.00 profile offsets as confirmed by the contributor; SELF pager table is unknown."
+      "notes": "Uses the 14.00 profile offsets as confirmed by the contributor."
     }
   ],
   "minimumFirmware": "11.00"

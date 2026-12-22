@@ -726,6 +726,74 @@ elfldr_read(int fd, uint8_t** elf, size_t* elf_size) {
 
 
 /**
+ * Run a stopped process until addr, then restore the original instruction.
+ **/
+static int
+elfldr_break_at(pid_t pid, intptr_t addr) {
+  uint8_t int3instr = 0xcc;
+  uint8_t orginstr;
+  int status = 0;
+
+  if(kernel_mprotect(pid, addr, PAGE_SIZE, PROT_READ | PROT_WRITE | PROT_EXEC)) {
+    LOG_PUTS("kernel_mprotect failed");
+    return -1;
+  }
+  if(pt_copyout(pid, addr, &orginstr, sizeof(orginstr))) {
+    LOG_PERROR("pt_copyout");
+    return -1;
+  }
+  if(pt_copyin(pid, &int3instr, addr, sizeof(int3instr))) {
+    LOG_PERROR("pt_copyin");
+    return -1;
+  }
+  if(pt_continue(pid, SIGCONT)) {
+    LOG_PERROR("pt_continue");
+    return -1;
+  }
+  if(waitpid(pid, &status, 0) == -1) {
+    LOG_PERROR("waitpid");
+    return -1;
+  }
+  if(!WIFSTOPPED(status) || WSTOPSIG(status) != SIGTRAP) {
+    LOG_PRINTF("unexpected stop status 0x%x\n", status);
+    return -1;
+  }
+  if(pt_copyin(pid, &orginstr, addr, sizeof(orginstr))) {
+    LOG_PERROR("pt_copyin");
+    return -1;
+  }
+
+  return 0;
+}
+
+
+/**
+ * Let the kernel assign the process parameters. Injecting syscall 599 does not
+ * work on 14.xx, so let libkernel make the call and stop just after it (same
+ * offsets as ps5-payload-dev/elfldr).
+ **/
+static int
+elfldr_relocate(pid_t pid) {
+  intptr_t entry;
+
+  if(kernel_get_fw_version() < 0x14000000) {
+    if(pt_syscall(pid, 599)) {
+      LOG_PT_PERROR(pid, "sys_dynlib_process_needed_and_relocate");
+      return -1;
+    }
+    return 0;
+  }
+
+  if(!(entry=kernel_dynlib_entry_addr(pid, 1))) {
+    LOG_PUTS("kernel_dynlib_entry_addr failed");
+    return -1;
+  }
+
+  return elfldr_break_at(pid, entry + 15);
+}
+
+
+/**
  * Execute an ELF inside a new process.
  **/
 pid_t
@@ -782,8 +850,7 @@ elfldr_spawn(const char* cwd, int stdio, uint8_t* elf, const char* name) {
   // The proc is now in the STOP state, with the instruction pointer pointing
   // at the libkernel entry. Let the kernel assign process parameters accessed
   // via sceKernelGetProcParam()
-  if(pt_syscall(pid, 599)) {
-    LOG_PT_PERROR(pid, "sys_dynlib_process_needed_and_relocate");
+  if(elfldr_relocate(pid)) {
     pt_detach(pid, SIGKILL);
     return -1;
   }
@@ -797,7 +864,8 @@ elfldr_spawn(const char* cwd, int stdio, uint8_t* elf, const char* name) {
     pt_detach(pid, SIGKILL);
     return -1;
   }
-  brkpoint += 58;// offset to invocation of main()
+  // offset to invocation of main()
+  brkpoint += kernel_get_fw_version() < 0x14000000 ? 58 : 63;
 
   if(kernel_mprotect(pid, brkpoint, PAGE_SIZE, PROT_READ | PROT_WRITE | PROT_EXEC)) {
     LOG_PUTS("kernel_mprotect failed");
