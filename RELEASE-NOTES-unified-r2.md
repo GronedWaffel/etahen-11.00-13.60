@@ -6,7 +6,7 @@ This separate unofficial community payload integrates the merged 14.00/14.10 con
 
 Use a compatible jailbreak and ELF loader. Load this dedicated ELF once after a fresh boot; do not stack it over another etaHEN instance. Kstuff does not work on 14.x, and this payload neither bundles nor loads it. Non-payload homebrew, PS4 FPKGs, and other features requiring kstuff are unavailable.
 
-The 14.x SELF pager table offset has not been supplied. SELF pager operations return an unsupported error on these profiles instead of accessing an unknown kernel address. Other functions that depend on that pager path may be unavailable. Prior 11.00–13.60 profiles remain in the payload.
+The 14.x SELF pager table offset has not been supplied. SELF pager operations return an unsupported error on these profiles instead of accessing an unknown kernel address. Other functions that depend on that pager path may be unavailable. Source newer than this release uses the ftpsrv offset `0xE13E00`; it is not tested on a console. Prior 11.00–13.60 profiles remain in the payload.
 
 ## Build record
 

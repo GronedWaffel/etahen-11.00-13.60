@@ -162,7 +162,7 @@ node scripts/build-all.mjs
 
 Output: `build/etaHEN-13.60-experimental.elf`; SHA-256 and size are recorded in `build/manifest.json`. All nine current local tests pass, including relocation checks against 21 captured managed/native prologues, native execution of a far trampoline, nullable-argument forwarding and kstuff state classification.
 
-The build uses the adjacent PS Neighbourhood Zig 0.14.1 and PS5 payload SDK v0.43, or the `ZIG` and `PS5_PAYLOAD_SDK` environment overrides. Source changes are under `Source Code`, `port`, `scripts` and `tests`.
+The build uses the adjacent PS Neighbourhood Zig 0.14.1 and PS5 payload SDK v0.50, or the `ZIG` and `PS5_PAYLOAD_SDK` environment overrides. Source changes are under `Source Code`, `port`, `scripts` and `tests`.
 
 ## Remaining compatibility work
 
@@ -173,7 +173,7 @@ Full bootstrap, service startup, installed kstuff markers, FTP listing/download 
 Original authors and GPL licensing are retained. This port is unofficial.
 
 - etaHEN 2.5B: https://github.com/etaHEN/etaHEN/releases/tag/2.5B
-- PS5 payload SDK v0.43: https://github.com/ps5-payload-dev/sdk/releases/tag/v0.43
+- PS5 payload SDK v0.50: https://github.com/ps5-payload-dev/sdk/releases/tag/v0.50
 - kstuff-lite v1.11: https://github.com/EchoStretch/kstuff-lite/releases/tag/v1.11 — embedded release SHA-256 `ab9a6cb4d3b1daf139d4d646e402b1cf569071acd64599c936d7a3a6164dc779`; not loaded during the isolated tests.
 - ELF loader v0.26: https://github.com/ps5-payload-dev/elfldr/releases/tag/v0.26
 - PS5Debug-NG 1.3.2: https://github.com/Pharaoh2k/ps5debug-NG/releases/tag/1.3.2 — bundled dependency, not reloaded.

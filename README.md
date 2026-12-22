@@ -1,6 +1,6 @@
 # etaHEN Unified — unofficial PS5 11.00–13.60 port with experimental 14.x profiles
 
-The separate experimental 14.00/14.10 payload is documented in [14.x release notes](RELEASE-NOTES-unified-r2.md). It accepts only 14.00 and 14.10, uses their shared offsets, and does not bundle or load kstuff. Features that depend on kstuff are unavailable. The SELF pager offset is also unknown, so that feature fails safely.
+The separate experimental 14.00/14.10 payload is documented in [14.x release notes](RELEASE-NOTES-unified-r2.md). It accepts only 14.00 and 14.10, uses their shared offsets, and does not bundle or load kstuff. Features that depend on kstuff are unavailable. The released ELF has no SELF pager offset, so that feature fails safely there. The current source has the offset, but it is not tested on a console.
 
 **[Download etaHEN 2.5B Unified r1](https://github.com/GronedWaffel/etahen-11.00-13.60/releases/tag/v2.5B-unified.1)** — choose `etaHEN-11.00-13.60.elf`.
 
@@ -30,7 +30,7 @@ The owner confirmed working PS4 FPS in Minecraft, PS5 FPS in GTA V/WWE/Spider-Ma
 
 The exact tested ELF is released unchanged. Its SHA-256 is `46c161473b27d12f1fa5e2d1d10466ce587db841ed9e8d71a219424d8fcf637f`. See the attached manifest, source archive and checksums. Development fixture sources remain for reproducibility; the GTA limiter test plugin is not a release asset.
 
-[BUILDING.md](BUILDING.md) documents Node, Zig, PS5 payload SDK v0.43 and external inputs. [BUILD-INPUTS.json](BUILD-INPUTS.json) records dependency hashes. SDKs, upstream binaries and static archives are obtained separately. Earlier [13.60 r3](https://github.com/GronedWaffel/etahen-11.00-13.60/releases/tag/v2.5B-13.60-r3) and experimental releases remain available for rollback.
+[BUILDING.md](BUILDING.md) documents Node, Zig, PS5 payload SDK v0.50 and external inputs. [BUILD-INPUTS.json](BUILD-INPUTS.json) records dependency hashes. SDKs, upstream binaries and static archives are obtained separately. Earlier [13.60 r3](https://github.com/GronedWaffel/etahen-11.00-13.60/releases/tag/v2.5B-13.60-r3) and experimental releases remain available for rollback.
 
 Companion project: [PS Neighborhood](https://github.com/GronedWaffel/ps-neighborhood).
 
